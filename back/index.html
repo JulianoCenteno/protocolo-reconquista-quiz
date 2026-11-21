@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Espera! Descuento exclusivo — Protocolo de la Reconquista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<!-- ⚙️ PIXELS / UTMIFY: pega aquí los mismos scripts del quiz -->
+<style>
+:root{--bg:#09090b;--card:#16161a;--line:#26262c;--txt:#fafafa;--mute:#a1a1aa;--dim:#71717a;--red:#ef4444;--red2:#dc2626;--gold:#fbbf24;--gold2:#f59e0b;--green:#22c55e;--green2:#16a34a;--green3:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 420px at 50% -100px,rgba(239,68,68,.25),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(251,191,36,.07),transparent 70%)}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#b91c1c,var(--red),#b91c1c);text-align:center;padding:11px 12px;font-weight:900;letter-spacing:.04em;font-size:15px;text-transform:uppercase;box-shadow:0 6px 24px rgba(239,68,68,.35);animation:blink 1.6s infinite}
+.app{position:relative;max-width:480px;margin:0 auto;padding:22px 18px 50px;text-align:center}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:13px;letter-spacing:.12em;padding:6px 14px;border-radius:8px;box-shadow:0 0 0 4px rgba(239,68,68,.18);animation:pop 1.2s ease-in-out infinite}
+h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height:1.12;margin:16px 0 12px}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--gold)}
+.lead{font-size:15px;color:#e4e4e7}
+.lead p+p{margin-top:10px}
+.logo{position:relative;width:150px;height:130px;margin:6px auto 0;display:grid;place-items:center}
+.logo::before{content:"";position:absolute;inset:-26px;background:radial-gradient(circle,rgba(239,68,68,.42),rgba(239,68,68,.12) 42%,transparent 70%);animation:glow 3s ease-in-out infinite}
+.logo img{position:relative;width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(239,68,68,.45));animation:float 3.2s ease-in-out infinite}
+.coupon{position:relative;margin:22px 0 4px;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,#1f1708,#120d05);border:2px dashed var(--gold);box-shadow:0 0 40px rgba(251,191,36,.15)}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.coupon::before{left:-12px}.coupon::after{right:-12px}
+.coupon small{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--gold)}
+.coupon .pct{font-family:"Bricolage Grotesque",sans-serif;font-size:54px;font-weight:800;line-height:1;margin:6px 0;color:var(--gold);text-shadow:0 0 24px rgba(251,191,36,.45)}
+.coupon .code{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;padding:5px 12px;border-radius:8px;background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.4)}
+.why{margin-top:20px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:14.5px;color:#e4e4e7}
+.why b.t{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:18px;color:#fff;margin-bottom:6px}
+.covers{position:relative;height:170px;margin:26px auto 4px;max-width:360px}
+.covers img{position:absolute;bottom:0;width:96px;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.7);border:1px solid rgba(251,191,36,.35);transition:transform .3s}
+.price{margin-top:14px;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800}
+.price s{display:inline-block;background:var(--red2);color:#fff;padding:2px 8px;border-radius:6px;text-decoration:line-through;text-decoration-thickness:3px}
+.price .new{color:var(--green);font-size:40px}
+.once{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.05em;margin-top:4px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;padding:18px;border-radius:14px;margin-top:18px;font-weight:900;font-size:15px;text-transform:uppercase;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--green),var(--green2) 55%,var(--green3));box-shadow:0 6px 0 #14532d,0 12px 30px rgba(34,197,94,.3);animation:cta 1.8s infinite;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
+.sel{margin-top:20px;font-family:"Bricolage Grotesque",sans-serif;font-size:20px;font-weight:800;line-height:1.25}
+.list{list-style:none;display:grid;gap:8px;margin-top:16px;text-align:left}
+.list li{display:flex;gap:10px;font-size:14px}
+.list li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--green);font-weight:900;font-size:12px;display:grid;place-items:center}
+.guar{display:flex;gap:14px;align-items:center;margin-top:24px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:13.5px;color:#e4e4e7}
+.guar img{width:86px;height:86px;object-fit:contain;flex:none}
+.no{display:block;margin-top:16px;font-size:12.5px;color:var(--dim);text-decoration:underline}
+.foot{margin-top:26px;font-size:11px;color:var(--dim)}
+@keyframes blink{50%{filter:brightness(1.15)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes glow{50%{opacity:.65;transform:scale(1.08)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes cta{50%{transform:scale(1.025)}}
+@keyframes shine{to{left:130%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top">⚠️ ¡No salgas de la página!</div>
+<main class="app">
+  <span class="kicker">¡ATENCIÓN!</span>
+  <div class="logo"><img src="../images/site/logo.webp" alt="Protocolo de la Reconquista" onerror="this.remove()"></div>
+  <h1>¡Felicitaciones! Desbloqueaste un <span class="g">descuento secreto</span></h1>
+  <div class="lead">
+    <p>Puede parecer una locura, pero voy a bajar el precio del <b>App Protocolo de la Reconquista</b> a un valor que nunca más vas a ver…</p>
+    <p>Pero solo si decides aprovechar esta oferta <b>ahora mismo</b>, en esta página.</p>
+  </div>
+
+  <div class="coupon">
+    <small>🎟️ CUPÓN ACTIVADO</small>
+    <div class="pct"><span data-pct>35</span>% OFF</div>
+    <div>Válido solo en esta página</div>
+    <span class="code">✓ Aplicado automáticamente</span>
+  </div>
+
+  <div class="why">
+    <b class="t">¿Por qué hago esto?</b>
+    Porque no quiero que el precio sea lo que te impida reconquistar a tu ex y transformar tu vida amorosa con la mujer que amas. Por eso decidí hacer esta locura: es tu última oportunidad.
+  </div>
+
+  <div class="covers" id="covers"></div>
+  <div class="price">DE <s data-old>$19,90</s> A <span class="new" data-new>$12,90</span></div>
+  <div class="once">PAGO ÚNICO — SIN CUOTAS NI RENOVACIONES</div>
+  <a class="cta" data-checkout>¡Quiero reconquistar a mi ex con descuento!</a>
+
+  <div class="sel">¡Acabas de ser <span class="r">seleccionado</span>!<br><span class="y">Oferta exclusiva de esta página</span></div>
+  <ul class="list">
+    <li>App Protocolo de la Reconquista con tu plan personalizado</li>
+    <li>Ruta Infalible de 15 Días y mensajes listos para usar</li>
+    <li>Los 7 bonos exclusivos + Regalo Sorpresa</li>
+    <li>Acceso inmediato después del pago</li>
+  </ul>
+  <a class="cta" data-checkout>¡Quiero mi descuento ahora!</a>
+
+  <div class="guar">
+    <img src="../images/quiz-source/garantia.webp" alt="Garantía 60 días" onerror="this.remove()">
+    <div><b>Garantía de 60 días.</b> Si por cualquier motivo no quedas satisfecho, envías un email o WhatsApp y te devolvemos el 100% de tu dinero.</div>
+  </div>
+  <a class="no" href="../">No gracias, prefiero pagar el precio completo</a>
+  <p class="foot">Protocolo de la Reconquista · Los resultados pueden variar de persona a persona.</p>
+</main>
+<script>
+/* ⚙️ CONFIG */
+const BACK = {
+  checkoutUrl: "https://pay.kiwify.com/nuteROc",  // checkout con descuento
+  priceOld: 19.90,
+  priceNew: 12.90,
+};
+const fmt=v=>'$'+v.toFixed(2).replace('.',',');
+document.querySelector('[data-old]').textContent=fmt(BACK.priceOld);
+document.querySelector('[data-new]').textContent=fmt(BACK.priceNew);
+document.querySelector('[data-pct]').textContent=Math.round((1-BACK.priceNew/BACK.priceOld)*100);
+let href=BACK.checkoutUrl;try{const u=new URL(BACK.checkoutUrl);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));href=u.toString()}catch(e){}
+document.querySelectorAll('[data-checkout]').forEach(a=>{a.href=href;a.onclick=()=>{try{window.fbq&&fbq('track','InitiateCheckout',{value:BACK.priceNew,currency:'USD'})}catch(e){}}});
+const cv=document.getElementById('covers');
+[1,2,3,4,5,6,7].forEach((n,i)=>{const im=new Image();im.src=`../images/bonos/bono-${n}.webp`;im.alt='';const off=i-3;im.style.left=`calc(50% - 48px + ${off*38}px)`;im.style.transform=`rotate(${off*6}deg) translateY(${Math.abs(off)*8}px)`;im.style.zIndex=10-Math.abs(off);im.onerror=()=>im.remove();cv.appendChild(im)});
+try{window.fbq&&fbq('trackCustom','BackRedirectView')}catch(e){}
+</script>
+</body>
+</html>

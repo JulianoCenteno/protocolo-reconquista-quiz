@@ -338,6 +338,8 @@ const CONFIG = {
   vslEmbed: "",
   // Segundos de vídeo antes de mostrar a oferta (0 = mostrar todo de inmediato)
   revealDelaySec: 0,
+  // Página de "back redirect" (cuando la persona intenta salir). "" para desactivar.
+  backRedirectUrl: "back/",
   // Música de fondo: deja "" para usar la banda sonora generada,
   // o pon la ruta de un MP3 propio (ej: "audio/musica.mp3")
   musicUrl: "",
@@ -624,9 +626,10 @@ S.exitShown=false;
 function exitEligible(){const t=STEPS[S.i]&&STEPS[S.i].type;return !S.exitShown&&t&&!['intro','offer'].includes(t)}
 function showExit(){if(!exitEligible())return;S.exitShown=true;$('#exPct').textContent=quizPct();$('#exMoney').textContent=money(S.xp);$('#exitM').classList.add('show');sfx.chest()}
 $('#exStay').onclick=()=>{$('#exitM').classList.remove('show');sfx.pick()};
-$('#exLeave').onclick=()=>{$('#exitM').classList.remove('show');try{history.go(-2)}catch(e){}};
+function goBackRedirect(){if(!CONFIG.backRedirectUrl){try{history.go(-2)}catch(e){}return}track('step',{step:'back_redirect'});location.href=CONFIG.backRedirectUrl+location.search}
+$('#exLeave').onclick=()=>{$('#exitM').classList.remove('show');goBackRedirect()};
 document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)showExit()});
-try{history.pushState({q:1},'',location.href);addEventListener('popstate',()=>{if(exitEligible()){history.pushState({q:1},'',location.href);showExit()}})}catch(e){}
+try{history.pushState({q:1},'',location.href);addEventListener('popstate',()=>{if(exitEligible()){history.pushState({q:1},'',location.href);showExit()}else goBackRedirect()})}catch(e){}
 
 /* ---------- answer handling ---------- */
 function onPick(st,btn,idx,all){
