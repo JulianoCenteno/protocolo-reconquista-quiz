@@ -13,3 +13,8 @@ Poner los archivos en `images/` respetando las rutas del `CONFIG`.
 
 ## Pixels
 Pegar los scripts de Facebook Pixel / UTMify en el `<head>` (hay un comentario marcando el lugar).
+
+## Funil e app
+- `app/`: app de entrega (PWA, acesso com código)
+- `oferta-especial/`: upsell · `ultima-oportunidad/`: downsell
+- Guia completo de configuração na Kiwify: **FUNIL.md**
