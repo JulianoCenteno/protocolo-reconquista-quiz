@@ -1,7 +1,7 @@
 # Funil completo: Protocolo de la Reconquista
 
 ```
-Quiz (/)  ──►  Checkout Kiwify ($19,90)  + 2 order bumps
+Quiz (/)  ──►  Checkout Digital Hub ($19,90)  + 2 order bumps
    │                    │
    │ (sai)              ▼
    ▼             Upsell  /oferta-especial/      ($27)
@@ -13,9 +13,9 @@ Back-redirect           │ "No gracias"
                  App  /app/  (acesso com código)
 ```
 
-## 1. Produtos para criar na Kiwify
+## 1. Produtos para criar na Digital Hub
 
-| Produto | Preço sugerido | Tipo na Kiwify | Código de acesso no app |
+| Produto | Preço sugerido | Tipo na Digital Hub | Código de acesso no app |
 |---|---|---|---|
 | Protocolo de la Reconquista (principal) | $19,90 | Produto principal | `RECONQUISTA` |
 | Pack de Mensajes para Cada Situación | $7,90 | Order bump | `MENSAJES` |
@@ -27,7 +27,7 @@ Back-redirect           │ "No gracias"
 
 Os códigos ficam em `app/index.html`, no bloco `CONFIG.codes`. Dá para trocar a qualquer momento.
 
-## 2. Entrega (área de membros / e-mail da Kiwify)
+## 2. Entrega (área de membros / e-mail da Digital Hub)
 
 Em cada produto, configure a entrega como **link externo** e coloque no e-mail de acesso:
 
@@ -46,9 +46,9 @@ Em cada produto, configure a entrega como **link externo** e coloque no e-mail d
 
 ## 4. Upsell e downsell
 
-- Em `oferta-especial/index.html` e `ultima-oportunidad/index.html`, troque o `checkoutUrl` no bloco `OFFER` pelos links da Kiwify.
-- Se quiser **upsell de 1 clique** da Kiwify: cole o script/botão que a Kiwify gera dentro de `<div id="kiwify-upsell">`. O botão padrão some sozinho quando o script está lá.
-- Na Kiwify, configure:
+- Em `oferta-especial/index.html` e `ultima-oportunidad/index.html`, troque o `checkoutUrl` no bloco `OFFER` pelos links da Digital Hub.
+- Se quiser **upsell de 1 clique** (se a Digital Hub tiver): cole o script/botão que ela gera dentro de `<div id="upsell-1clic">`. O botão padrão some sozinho quando o script está lá.
+- Na Digital Hub, configure:
   - a página de obrigado do principal → `.../oferta-especial/`
   - o "recusar" do upsell → `.../ultima-oportunidad/`
   - o obrigado final → `.../app/`
@@ -64,4 +64,4 @@ Quando a pessoa toca num conteúdo bloqueado, o app abre os links de `CONFIG.buy
 - O progresso (aulas, Ruta 15 Días, diário, pontos) fica salvo no próprio celular.
 - Conteúdo: `app/content-core.js` (10 módulos + Ruta 15 Días), `app/content-bonus.js` (7 bônus + mensagens), `app/content-extras.js` (bumps e upsell). Para editar um texto, edite direto nesses arquivos.
 
-> ⚠️ Os códigos são simples (ficam no próprio site). Servem para organizar o acesso, não como proteção forte: quem tiver o link e o código entra. Para o ticket desse produto isso é normal. Se um dia vazar, é só trocar o código em `CONFIG.codes` e atualizar o e-mail da Kiwify.
+> ⚠️ Os códigos são simples (ficam no próprio site). Servem para organizar o acesso, não como proteção forte: quem tiver o link e o código entra. Para o ticket desse produto isso é normal. Se um dia vazar, é só trocar o código em `CONFIG.codes` e atualizar o e-mail da Digital Hub.

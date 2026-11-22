@@ -66,7 +66,7 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 .weeks{display:grid;gap:8px;margin-top:14px}
 .weeks div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:13.5px}
 .weeks b{color:var(--gold);flex:none;font-size:12px;letter-spacing:.05em;padding-top:1px}
-.kiwify{margin-top:18px}
+.oneclick{margin-top:18px}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 
   <div class="price">DE <s data-old></s> A <span class="new" data-new></span></div>
   <div class="once">PAGO ÚNICO · SE AGREGA A TU PEDIDO</div>
-  <div id="kiwify-upsell" class="kiwify"><!-- ⚙️ Opcional: script de upsell 1-clic de Kiwify --></div>
+  <div id="upsell-1clic" class="oneclick"><!-- ⚙️ Opcional: script de upsell 1-clic de la plataforma --></div>
   <a class="cta" data-checkout>Sí, lo quiero por este precio</a>
 
   <div class="guar">
@@ -114,8 +114,8 @@ h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:30px;line-height
 <script>
 /* ⚙️ CONFIG */
 const OFFER = {
-  // Link del checkout del DOWNSELL en Kiwify (mismo producto, precio menor)
-  checkoutUrl: "https://pay.kiwify.com/HOMBRE-INOLVIDABLE-DS",
+  // Link del checkout del DOWNSELL en Digital Hub (mismo producto, precio menor)
+  checkoutUrl: "COLE-AQUI-CHECKOUT-DOWNSELL",
   priceOld: 27,
   priceNew: 17,
   noThanksUrl: "../app/",                 // "No gracias" → acceso al app
@@ -126,7 +126,7 @@ document.querySelector('[data-new]').textContent=fmt(OFFER.priceNew);
 const q=location.search;
 const addQ=u=>{try{const x=new URL(u,location.href);new URLSearchParams(q).forEach((v,k)=>{if(!x.searchParams.has(k))x.searchParams.set(k,v)});return x.href}catch(e){return u}};
 document.querySelectorAll('[data-checkout]').forEach(a=>{a.href=addQ(OFFER.checkoutUrl)});
-if(document.querySelector('#kiwify-upsell').children.length)document.querySelectorAll('[data-checkout]').forEach(a=>a.style.display='none');
+if(document.querySelector('#upsell-1clic').children.length)document.querySelectorAll('[data-checkout]').forEach(a=>a.style.display='none');
 document.querySelector('[data-no]').href=addQ(OFFER.noThanksUrl);
 </script>
 </body>

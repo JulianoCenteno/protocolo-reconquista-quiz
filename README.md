@@ -17,4 +17,4 @@ Pegar los scripts de Facebook Pixel / UTMify en el `<head>` (hay un comentario m
 ## Funil e app
 - `app/`: app de entrega (PWA, acesso com código)
 - `oferta-especial/`: upsell · `ultima-oportunidad/`: downsell
-- Guia completo de configuração na Kiwify: **FUNIL.md**
+- Guia completo de configuração na Digital Hub: **FUNIL.md**
