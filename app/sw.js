@@ -1,4 +1,4 @@
-const V='prq-app-v1';
+const V='prq-app-v2';
 const FILES=['./','index.html','content-core.js','content-bonus.js','content-extras.js','manifest.json','icon-192.png','icon-512.png','../images/site/logo.webp',
  ...[1,2,3,4,5,6,7].map(n=>`../images/bonos/bono-${n}.webp`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});

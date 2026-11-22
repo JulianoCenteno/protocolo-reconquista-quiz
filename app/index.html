@@ -270,6 +270,7 @@ function viewHome(){
     <button onclick="go('mods',{tab:'bonus'})"><b>🎁</b><span>Tus 7 bonos</span><small>Desbloqueados</small></button>
     <button onclick="go('diary')"><b>📓</b><span>Diario</span><small>${S.diary.length} entradas</small></button>
   </div>
+  <button class="mod" style="margin-top:12px" onclick="go('books')"><div class="ic">📚</div><div class="grow"><b>Tus ebooks en PDF</b><small>Manual + 7 bonos para descargar e imprimir</small></div><div class="st">›</div></button>
   ${upsellCard()}`;
 }
 function upsellCard(){
@@ -301,7 +302,8 @@ function viewMod(){
   return `<button class="back" onclick="go('mods')">← Módulos</button>
   <div class="row"><div style="font-size:38px">${m.icon}</div><div class="grow"><h1 class="h1" style="font-size:22px">${esc(m.title)}</h1></div></div>
   <p class="sub">${esc(m.desc)}</p><div class="bar"><i style="width:${d/t*100}%"></i></div>
-  <div style="margin-top:10px">${m.lessons.map((l,i)=>`<button class="les ${S.done[l.id]?'ok':''}" onclick="go('les',{m:'${m.id}',l:'${l.id}'})"><div class="n">${S.done[l.id]?'✓':i+1}</div><div class="grow"><b>${esc(l.title)}</b><small>⏱ ${l.min} min</small></div><span style="color:var(--dim)">›</span></button>`).join('')}</div>`;
+  <div style="margin-top:10px">${m.lessons.map((l,i)=>`<button class="les ${S.done[l.id]?'ok':''}" onclick="go('les',{m:'${m.id}',l:'${l.id}'})"><div class="n">${S.done[l.id]?'✓':i+1}</div><div class="grow"><b>${esc(l.title)}</b><small>⏱ ${l.min} min</small></div><span style="color:var(--dim)">›</span></button>`).join('')}</div>
+  ${pdfBtn(ebookOf(m))}`;
 }
 function viewLes(){
   const m=mods().find(x=>x.id===route.m);const i=m.lessons.findIndex(x=>x.id===route.l);const l=m.lessons[i];
@@ -383,6 +385,29 @@ function viewSettings(){
 }
 function addCode(){const p=redeem($('#cd2').value);if(!p){$('#er2').textContent='Código incorrecto.';return}toast('✅ '+p.map(x=>CONFIG.productNames[x]).join(', ')+' activado');go('home')}
 
+
+/* ---------- EBOOKS PDF ---------- */
+const EBOOKS={
+  core:{f:'protocolo-de-la-reconquista',t:'Manual: Protocolo de la Reconquista',p:41},
+  b1:{f:'bono-1-guia-de-mensajes-estrategicos',t:'Bono 1: Guía de Mensajes Estratégicos',p:14},
+  b2:{f:'bono-2-que-hacer-si-te-bloqueo',t:'Bono 2: Qué Hacer si Te Bloqueó',p:13},
+  b3:{f:'bono-3-como-leer-las-senales-de-interes',t:'Bono 3: Cómo Leer las Señales de Interés',p:9},
+  b4:{f:'bono-4-errores-que-matan-la-reconquista',t:'Bono 4: Errores que Matan la Reconquista',p:11},
+  b5:{f:'bono-5-transformacion-masculina',t:'Bono 5: Transformación Masculina',p:11},
+  b6:{f:'bono-6-intimidad-y-conexion-en-la-pareja',t:'Bono 6: Intimidad y Conexión en la Pareja',p:10},
+  b7:{f:'regalo-sorpresa-kit-de-emergencia-emocional',t:'Regalo Sorpresa: Kit de Emergencia Emocional',p:10},
+  x1:{f:'pack-de-mensajes-para-cada-situacion',t:'Pack de Mensajes para Cada Situación',p:12,prod:'bump1'},
+  x2:{f:'plan-anti-recaida',t:'Plan Anti-Recaída',p:14,prod:'bump2'},
+  x3:{f:'hombre-inolvidable-desafio-30-dias',t:'Hombre Inolvidable: Desafío de 30 Días',p:20,prod:'upsell'}
+};
+const ebookOf=m=>EBOOKS[m.id]||(m.product==='core'&&!m.bonus?EBOOKS.core:null);
+const pdfBtn=e=>e?`<a class="btn ghost" href="ebooks/${e.f}.pdf" target="_blank" rel="noopener" download>📥 Descargar en PDF <small style="color:var(--dim);font-weight:600">· ${e.p} págs.</small></a>`:'';
+function viewBooks(){
+  return `<button class="back" onclick="go('home')">← Inicio</button><span class="kick">Biblioteca</span><h1 class="h1">Tus ebooks en PDF</h1>
+  <p class="sub">Descárgalos para leer sin conexión o imprimir. Tienen hojas de trabajo para completar a mano.</p>
+  ${Object.entries(EBOOKS).map(([k,e])=>{const own=owns(e.prod||'core');return `<button class="mod ${own?'':'lock'}" onclick="${own?`window.open('ebooks/${e.f}.pdf','_blank')`:`go('locked',{p:'${e.prod}'})`}"><div class="ic">📕</div><div class="grow"><b>${esc(e.t)}</b><small>${e.p} páginas · PDF</small></div><div class="st">${own?'📥':'🔒'}</div></button>`}).join('')}`;
+}
+
 /* ---------- SOS (Kit de emergencia) ---------- */
 const SOS={
   step:0,
@@ -404,7 +429,7 @@ const SOS={
 function render(){
   const r=$('#root');
   if(!owns('core')){r.innerHTML=viewLogin();return}
-  const V={home:viewHome,mods:viewMods,mod:viewMod,les:viewLes,route:viewRoute,msgs:viewMsgs,chal:viewChal,diary:viewDiary,locked:()=>viewLocked(),settings:viewSettings};
+  const V={home:viewHome,mods:viewMods,mod:viewMod,les:viewLes,route:viewRoute,msgs:viewMsgs,chal:viewChal,diary:viewDiary,locked:()=>viewLocked(),settings:viewSettings,books:viewBooks};
   r.innerHTML=shell((V[route.v]||viewHome)());
   if(route.v==='mods'&&route.tab==='bonus')setTimeout(()=>{const b=$('#bonus');b&&b.scrollIntoView({behavior:'smooth'})},50);
 }

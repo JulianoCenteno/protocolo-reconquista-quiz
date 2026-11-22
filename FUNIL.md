@@ -65,3 +65,18 @@ Quando a pessoa toca num conteúdo bloqueado, o app abre os links de `CONFIG.buy
 - Conteúdo: `app/content-core.js` (10 módulos + Ruta 15 Días), `app/content-bonus.js` (7 bônus + mensagens), `app/content-extras.js` (bumps e upsell). Para editar um texto, edite direto nesses arquivos.
 
 > ⚠️ Os códigos são simples (ficam no próprio site). Servem para organizar o acesso, não como proteção forte: quem tiver o link e o código entra. Para o ticket desse produto isso é normal. Se um dia vazar, é só trocar o código em `CONFIG.codes` e atualizar o e-mail da Digital Hub.
+
+## 7. Ebooks em PDF (entregáveis)
+
+Cada produto tem o seu ebook, para baixar dentro do app ("Tus ebooks en PDF" na tela inicial e no fim de cada módulo):
+
+| Ebook | Páginas | Produto |
+|---|---|---|
+| Manual: Protocolo de la Reconquista | 41 | Principal |
+| Bônus 1 a 6 + Regalo Sorpresa | 9–14 cada | Principal |
+| Pack de Mensajes para Cada Situación | 12 | Order bump 1 |
+| Plan Anti-Recaída | 14 | Order bump 2 |
+| Hombre Inolvidable: Desafío de 30 Días | 20 | Upsell/downsell |
+
+Os PDFs ficam em `app/ebooks/`. Se a plataforma tiver área de membros, dá para subir os PDFs lá também.
+Os textos ficam em `ebooks-src/books/`; para gerar de novo: `node ebooks-src/build.js`.
