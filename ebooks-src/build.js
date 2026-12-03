@@ -2,12 +2,12 @@
 // Uso: node build.js [slug...]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const OUT = '/home/claude/quiz/app/ebooks';
+const OUT = path.join(__dirname, '..', 'app', 'ebooks');
 fs.mkdirSync(OUT, { recursive: true });
 const b64 = (f, m) => `data:${m};base64,` + fs.readFileSync(f).toString('base64');
 const F = p => b64(path.join(__dirname, 'fonts', p), 'font/woff2');
 const IN = w => b64('/usr/share/fonts/opentype/inter/Inter-' + w + '.otf', 'font/otf');
-const LOGO = b64('/home/claude/quiz/images/site/logo.webp', 'image/webp');
+const LOGO = b64(path.join(__dirname, '..', 'images', 'site', 'logo.webp'), 'image/webp');
 
 const css = `
 @font-face{font-family:Cinzel;src:url(${F('cinzel-latin-700-normal.woff2')});font-weight:700}
