@@ -117,5 +117,6 @@ const cv=document.getElementById('covers');
 [1,2,3,4,5,6,7].forEach((n,i)=>{const im=new Image();im.src=`../images/bonos/bono-${n}.webp`;im.alt='';const off=i-3;im.style.left=`calc(50% - 48px + ${off*38}px)`;im.style.transform=`rotate(${off*6}deg) translateY(${Math.abs(off)*8}px)`;im.style.zIndex=10-Math.abs(off);im.onerror=()=>im.remove();cv.appendChild(im)});
 try{window.fbq&&fbq('trackCustom','BackRedirectView')}catch(e){}
 </script>
+<p style="margin:0 auto;max-width:640px;padding:18px 20px 26px;text-align:center;font-size:13px;line-height:1.5;opacity:.7">Producto desarrollado por DIGITAL MAKER LTDA · CNPJ 57.021.478/0001-15. Prohibido copiar o revender.</p>
 </body>
 </html>
